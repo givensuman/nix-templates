@@ -1,0 +1,7 @@
+.git
+.direnv
+.envrc
+result
+result-*
+flake.nix
+flake.lock

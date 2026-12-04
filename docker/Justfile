@@ -1,0 +1,35 @@
+engine := "docker"
+image := "localhost/app:dev"
+# Run as a container, which avoids building hadolint from source with Nix
+hadolint := "docker.io/hadolint/hadolint:v2.15.1-alpine"
+
+default:
+    @just --list
+
+# Build the image. --load also adds it to Docker when BuildKit builds elsewhere
+build:
+    {{ engine }} build --load --file Dockerfile --tag {{ image }} .
+
+# Build the image, then run it, optionally with another command
+run *COMMAND: build
+    {{ engine }} run --rm {{ image }} {{ COMMAND }}
+
+# Open a shell in the image, with this directory mounted at /work
+shell: build
+    {{ engine }} run --rm --interactive --tty --security-opt label=disable --volume "{{ justfile_directory() }}:/work" --workdir /work {{ image }} sh
+
+# Lint the Dockerfile
+lint:
+    {{ engine }} run --rm --interactive {{ hadolint }} hadolint - < Dockerfile
+
+# Start the services in compose.yaml
+up:
+    {{ engine }} compose up --build
+
+# Stop and remove them
+down:
+    {{ engine }} compose down
+
+# Explore the layers of the image
+layers: build
+    dive --source {{ engine }} {{ image }}

@@ -1,0 +1,8 @@
+FROM docker.io/library/alpine:3.24
+
+WORKDIR /app
+
+RUN adduser -D -u 1000 app
+USER 1000:1000
+
+CMD ["echo", "Hello, world!"]

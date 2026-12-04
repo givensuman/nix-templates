@@ -1,15 +1,10 @@
 {
-  description = "a collection of nix templates";
+  description = "A collection of Nix flake templates";
 
   outputs = { self }: {
     templates.default = {
       path = ./default;
       description = "default template";
-    };
-
-    templates.vscode = {
-      path = ./vscode;
-      description = "VS Code with extensions and devshell";
     };
 
     templates.just = {
@@ -45,6 +40,16 @@
     templates.deno = {
       path = ./deno;
       description = "Deno";
+    };
+
+    templates.docker = {
+      path = ./docker;
+      description = "Containers with Docker";
+    };
+
+    templates.podman = {
+      path = ./podman;
+      description = "Containers with Podman";
     };
 
     # You can add more templates here if desired:
