@@ -20,12 +20,12 @@
           packages = with pkgs; [
             podman
             podman-compose
-            dive # explore image layers
+            dive
+            hadolint
             just
-            skopeo # inspect and copy images in registries
+            skopeo
           ];
 
-          # Otherwise `podman compose` may pick an installed docker-compose
           PODMAN_COMPOSE_PROVIDER = "${pkgs.podman-compose}/bin/podman-compose";
         };
       }
