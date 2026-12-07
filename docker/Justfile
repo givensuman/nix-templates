@@ -3,9 +3,9 @@ image := "localhost/app:dev"
 default:
     @just --list
 
-# Build the image. --load also adds it to Docker when BuildKit builds elsewhere
-build:
-    docker build --load --file Dockerfile --tag {{ image }} .
+# Build the image
+build *ARGS:
+    docker build --file Dockerfile --tag {{ image }} {{ ARGS }} .
 
 # Build the image, then run it, optionally with another command
 run *COMMAND: build
@@ -20,12 +20,12 @@ lint:
     hadolint Dockerfile
 
 # Start the services in compose.yaml
-up:
-    docker compose up --build
+up *ARGS:
+    docker compose up --build {{ ARGS }}
 
 # Stop and remove them
-down:
-    docker compose down
+down *ARGS:
+    docker compose down {{ ARGS }}
 
 # Explore the layers of the image
 layers: build
